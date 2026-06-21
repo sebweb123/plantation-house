@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Mark that JS is available so the wordmark can be hidden pre-animation
+       without ever hiding it for no-JS users. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantation House — Boutique Hotel &amp; Dining Room</title>
+  <meta
+    name="description"
+    content="Plantation House — a restored Georgian townhouse. Twelve individually appointed rooms and one candlelit dining room. Rooms from £250 a night, booked direct."
+  />
+
+  <!-- Preconnect + preload fonts for CWV (no layout shift) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============================================================
+       1. STICKY HEADER
+       Hamburger (left) · BOOK NOW outline button (right)
+       Transparent over ivory; thin hairline appears on scroll.
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <!-- Brand (left) -->
+      <a class="header__brand" href="#top" aria-label="Plantation House — home">Plantation House</a>
+
+      <!-- Primary nav (centre) — desktop -->
+      <nav class="header__nav" aria-label="Primary">
+        <a href="#house">The House</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#dining">Dining</a>
+      </nav>
+
+      <!-- Actions (right) -->
+      <div class="header__actions">
+        <a class="btn btn--outline header__book" href="#book">Book Now</a>
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer — full-screen overlay, toggled by the hamburger -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        <li><a href="#house">The House</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#dining">Dining</a></li>
+      </ul>
+      <a class="btn btn--outline mobile-menu__book" href="#book">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       CONTENT CANVAS
+       Centred ivory column floating on the taupe page background,
+       like a mounted print on a wall.
+       ============================================================ -->
+  <main class="canvas" id="top">
+
+    <!-- ========================================================
+         2. HERO
+         Two-line eyebrow · giant wordmark · overlapping collage
+         ======================================================== -->
+    <section class="hero" aria-labelledby="hero-wordmark">
+      <p class="eyebrow eyebrow--center reveal">
+        <span>Boutique Hotel &amp; Dining Room</span>
+        <span>A Restored Georgian Townhouse</span>
+      </p>
+
+      <h1 class="wordmark" id="hero-wordmark">Plantation House</h1>
+
+      <!-- Asymmetric overlapping collage:
+           focal landscape + portrait overlapping lower-left + small offset right -->
+      <div class="hero__collage">
+        <figure class="hero__img hero__img--main reveal" data-parallax="0.04">
+          <picture>
+            <source srcset="images/hero-main.webp" type="image/webp" />
+            <img
+              src="images/hero-main.jpg"
+              width="1200" height="800" fetchpriority="high"
+              alt="Georgian townhouse hotel bedroom at dawn, a breakfast tray on cream linen and a guest in a soft robe by the window."
+            />
+          </picture>
+        </figure>
+
+        <figure class="hero__img hero__img--pillows reveal" data-parallax="-0.06">
+          <picture>
+            <source srcset="images/hero-pillows.webp" type="image/webp" />
+            <img
+              src="images/hero-pillows.jpg"
+              width="600" height="800"
+              alt="Crisp pressed white linen and pillows on a four-poster bed in soft morning light."
+            />
+          </picture>
+        </figure>
+
+        <figure class="hero__img hero__img--facade reveal" data-parallax="0.08">
+          <picture>
+            <source srcset="images/hero-facade.webp" type="image/webp" />
+            <img
+              src="images/hero-facade.jpg"
+              width="600" height="800"
+              alt="Georgian townhouse façade at dusk with tall sash windows and warm lamplight."
+            />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. MARQUEE TICKER — PRIMARY FEATURE
+         Full-bleed forest-green strip directly beneath the hero.
+         Two identical tracks (2× content) → translateX 0 → -50%.
+         Duplicate is aria-hidden so SR reads the phrase once.
+         ======================================================== -->
+    <section class="ticker" aria-label="Plantation House at a glance">
+      <div class="ticker__track" id="tickerTrack">
+        <!-- Copy A (read by screen readers) -->
+        <span class="ticker__group">
+          <span class="ticker__item">Twelve Rooms</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">One Table</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">Candlelit Dining</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">Georgian Heritage</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">Rooms From £250</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">Book Direct</span><span class="ticker__sep" aria-hidden="true">·</span>
+          <span class="ticker__item">Arrive At Dusk</span><span class="ticker__sep" aria-hidden="true">·</span>
+        </span>
+        <!-- Copy B (duplicate for seamless loop, hidden from SR) -->
+        <span class="ticker__group" aria-hidden="true">
+          <span class="ticker__item">Twelve Rooms</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">One Table</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">Candlelit Dining</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">Georgian Heritage</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">Rooms From £250</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">Book Direct</span><span class="ticker__sep">·</span>
+          <span class="ticker__item">Arrive At Dusk</span><span class="ticker__sep">·</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. THE HOUSE
+         Centred heading · two-paragraph body · 3-image collage
+         (B&W detail small-left · figure centre · B&W detail below)
+         ======================================================== -->
+    <section class="house section" id="house" aria-labelledby="house-heading">
+      <h2 class="section-heading section-heading--center reveal" id="house-heading">The House</h2>
+
+      <div class="house__body prose reveal">
+        <p>
+          Plantation House is a meticulously restored Georgian townhouse — twelve
+          individually appointed rooms and one candlelit dining room, kept deliberately
+          small so that nothing about a stay feels ordinary.
+        </p>
+        <p>
+          The feeling is the point: candlelight catching the cornicing, the weight of a
+          heavy key in an oak door, the particular hush of a well-made room at dusk. We
+          frame it. We never rush it.
+        </p>
+      </div>
+
+      <div class="house__collage">
+        <figure class="house__img house__img--lamp reveal" data-parallax="0.05">
+          <picture>
+            <source srcset="images/house-lamp.webp" type="image/webp" />
+            <img
+              src="images/house-lamp.jpg" loading="lazy"
+              width="600" height="800"
+              alt="Aged brass table lamp and crystal decanter on antique timber, in black and white."
+            />
+          </picture>
+        </figure>
+
+        <figure class="house__img house__img--figure reveal" data-parallax="-0.04">
+          <picture>
+            <source srcset="images/house-figure.webp" type="image/webp" />
+            <img
+              src="images/house-figure.jpg" loading="lazy"
+              width="600" height="800"
+              alt="A guest in a cream robe beside a tall Georgian sash window in golden-hour light."
+            />
+          </picture>
+        </figure>
+
+        <figure class="house__img house__img--stairs reveal" data-parallax="0.06">
+          <picture>
+            <source srcset="images/house-stairs.webp" type="image/webp" />
+            <img
+              src="images/house-stairs.jpg" loading="lazy"
+              width="600" height="800"
+              alt="Detail of a polished heritage staircase banister and worn timber steps, in black and white."
+            />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. ROOMS
+         Left heading · large room image · small tray top-right ·
+         dining lower-right · body + SEE ALL ROOMS link bottom-left
+         ======================================================== -->
+    <section class="rooms section" id="rooms" aria-labelledby="rooms-heading">
+      <h2 class="section-heading reveal" id="rooms-heading">Rooms</h2>
+
+      <div class="rooms__layout">
+        <figure class="rooms__img rooms__img--main reveal" data-parallax="0.04">
+          <picture>
+            <source srcset="images/room-main.webp" type="image/webp" />
+            <img
+              src="images/room-main.jpg" loading="lazy"
+              width="1200" height="800"
+              alt="Boutique hotel room with a bed made in heavy cream linen, a restored fireplace and a tall daylit window."
+            />
+          </picture>
+        </figure>
+
+        <figure class="rooms__img rooms__img--tray reveal" data-parallax="-0.05">
+          <picture>
+            <source srcset="images/room-tray.webp" type="image/webp" />
+            <img
+              src="images/room-tray.jpg" loading="lazy"
+              width="600" height="600"
+              alt="Breakfast tray with coffee, pastries and a single stem flower on white linen, seen from above."
+            />
+          </picture>
+        </figure>
+
+        <figure class="rooms__img rooms__img--dining reveal" id="dining" data-parallax="0.06">
+          <picture>
+            <source srcset="images/room-dining.webp" type="image/webp" />
+            <img
+              src="images/room-dining.jpg" loading="lazy"
+              width="1200" height="800"
+              alt="Intimate candlelit dining room at dusk with set tables, a brass chandelier and deep forest-green walls."
+            />
+          </picture>
+        </figure>
+
+        <div class="rooms__copy reveal">
+          <div class="prose">
+            <p>
+              No two rooms are alike. Each is furnished with intent — heavy linen,
+              restored fireplaces, deep baths, and light that moves across the day.
+              Twelve rooms, twelve different ways to arrive.
+            </p>
+            <p>
+              Rates from £250 a night, breakfast included. Booked direct, always — no
+              third party, no redirect, no surprise at the final screen.
+            </p>
+          </div>
+          <a class="link-underline" href="#rooms">See All Rooms</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. BOOK NOW
+         Centred giant heading · narrow booking form · reassurance
+         ======================================================== -->
+    <section class="book section" id="book" aria-labelledby="book-heading">
+      <h2 class="section-heading section-heading--center reveal" id="book-heading">Book Now</h2>
+
+      <form class="book__form reveal" action="#" method="get" novalidate>
+        <div class="field">
+          <label for="arrival">Arrival</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="3" y="5" width="18" height="16" rx="1.5" /><path d="M3 9h18M8 3v4M16 3v4" />
+            </svg>
+            <input type="date" id="arrival" name="arrival" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="departure">Departure</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="3" y="5" width="18" height="16" rx="1.5" /><path d="M3 9h18M8 3v4M16 3v4" />
+            </svg>
+            <input type="date" id="departure" name="departure" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guests">Guests</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+            </svg>
+            <select id="guests" name="guests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn--outline book__submit" type="submit">Check Availability</button>
+      </form>
+
+      <p class="book__reassure reveal">Direct booking only — the best available rate, every time.</p>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       7. FOOTER
+       Wordmark (left) · ADDRESS · CONTACT · SOCIAL
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__wordmark">Plantation House</p>
+
+      <div class="site-footer__cols">
+        <div class="footer-col">
+          <h3 class="footer-col__label">Address</h3>
+          <address>
+            Plantation House<br />
+            [Street address]<br />
+            [City] [Postcode]
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__label">Contact</h3>
+          <p>
+            +44 (0)[number]<br />
+            <a href="mailto:stay@plantationhouse.co.uk">stay@plantationhouse.co.uk</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__label">Social</h3>
+          <p>
+            <a href="#">Instagram</a><br />
+            <a href="#">Facebook</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lenis smooth-scroll -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger + SplitText (CDN) for reveals, parallax & the wordmark -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+
+  <!-- Custom Cursor element -->
+  <div class="custom-cursor" id="customCursor"></div>
+</body>
+</html>
